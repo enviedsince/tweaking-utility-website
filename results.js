@@ -23,9 +23,22 @@ const beatAt=u=>{const k=Math.floor(u),f=u-k,j=SH.findIndex(s=>s[0]>=f),a=SH[Mat
 {let X,W,H;const c=$('ecg');onResize(()=>{if(c.clientWidth)[X,W,H]=cv(c)}).observe(c);
 live(c,n=>{if(!X)return;X.clearRect(0,0,W,H);const P=Math.max(90,W/13),t=n*.07,mid=W/2,y0=H/2,y=x=>y0-beatAt((x-t)/P)*Math.max(0,Math.min(1,(mid-H*.16-x)/(W*.09)))*H*.44;
 const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,'#b9d6e600');g.addColorStop(.2,'#d6ebf7');g.addColorStop(.5,'#fff');g.addColorStop(.8,'#8fd8ff');g.addColorStop(1,'#8fd8ff00');X.strokeStyle=g;X.lineWidth=2.5;X.lineJoin='round';X.shadowColor='#38b4ff';X.shadowBlur=16;X.beginPath();for(let x=0;x<=W;x+=2)X.lineTo(x,y(x));X.stroke()})}
-// menu line: runs along the bottom, climbs over the menu, and carries the heartbeat
-{const c=$('nln'),pill=$('nv');let X,W,H,m=1,pn=0;live(c,n=>{if(c.clientWidth!=W)[X,W,H]=cv(c);// m: 0 hidden in the small menu, 1 full line; it grows out of the middle and pulls back in
-const k=+nvb.style.getPropertyValue('--k')||0,step=Math.min(n-pn,50)/(nvb.classList.contains('sc')?450:1300);pn=n;m=Math.max(0,Math.min(1,m+(nvb.classList.contains('sc')?-step:step)));X.clearRect(0,0,W,H);if(!m)return;const L=pill.offsetLeft,R=L+pill.offsetWidth,has=pill.offsetWidth>0,ease=v=>(v=Math.max(0,Math.min(1,v)),v*v*(3-2*v)),t=n*.06,mid=has?(L+R)/2:W/2,sp=Math.max(mid,W-mid)*ease(m*1.25),x0=Math.max(0,mid-sp),x1=Math.min(W,mid+sp),rise=ease(m*1.6-.6),yb=76-16*k;const Yl=x=>{const u=has?ease((x-L+74)/60)*ease((R+74-x)/60):0;return yb-(yb-9)*u*rise-beatAt((x-t)/120)*(30-24*u)*(1-.8*4*u*(1-u))*rise};const g=X.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#8fd8ff00');g.addColorStop(.12,'#8fd8ff');g.addColorStop(.5,'#f2fbff');g.addColorStop(.88,'#8fd8ff');g.addColorStop(1,'#8fd8ff00');X.strokeStyle=g;X.lineWidth=2;X.lineJoin='round';X.shadowColor='#38b4ff';X.shadowBlur=12;X.beginPath();for(let x=x0;x<=x1;x+=1.5)X.lineTo(x,Yl(x));X.stroke();if(m<.8){X.fillStyle='#fff';for(const x of[x0,x1]){X.beginPath();X.arc(x,Yl(x),3.5,0,7);X.fill()}}})}
+// menu line: full bar = a line along the bottom that climbs over the links; small menu = the same line wrapped around the pill.
+// both shapes are sampled at the same points and blended by the menu's spring value k, so it morphs both ways
+{const c=$('nln'),pill=$('nv'),bar=nvb.querySelector('.in'),N=420;let X,W,H;
+const outline=(x,y,w,h,r)=>{const p=[],a=(cx,cy,f,t)=>{for(let i=0;i<=14;i++){const q=f+(t-f)*i/14;p.push([cx+r*Math.cos(q),cy+r*Math.sin(q)])}};p.push([x,y+h/2]);a(x+r,y+r,Math.PI,1.5*Math.PI);a(x+w-r,y+r,1.5*Math.PI,2*Math.PI);a(x+w-r,y+h-r,0,.5*Math.PI);a(x+r,y+h-r,.5*Math.PI,Math.PI);p.push([x,y+h/2]);
+const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const T=L.at(-1);
+return d=>{d=((d%T)+T)%T;let i=1;while(L[i]<d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]||1),A=p[i-1],B=p[i],tx=(B[0]-A[0])/(L[i]-L[i-1]||1),ty=(B[1]-A[1])/(L[i]-L[i-1]||1);return[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,ty,-tx,T]}};
+live(c,n=>{if(c.clientWidth!=W)[X,W,H]=cv(c);X.clearRect(0,0,W,H);const cr=c.getBoundingClientRect(),pr=pill.getBoundingClientRect(),br=bar.getBoundingClientRect(),has=pr.width>0,L=pr.left-cr.left,R=pr.right-cr.left,k=Math.max(0,Math.min(1,+nvb.style.getPropertyValue('--k')||0)),e=k*k*(3-2*k),ease=v=>(v=Math.max(0,Math.min(1,v)),v*v*(3-2*v)),t=n*.06;
+// full shape
+const full=x=>{const u=has?ease((x-L+74)/60)*ease((R+74-x)/60):0;return 76-67*u-beatAt((x-t)/120)*(30-24*u)*(1-.8*4*u*(1-u))};
+// pill shape: top half carries the full line, bottom half closes the loop as k grows
+const o=outline(br.left-cr.left,br.top-cr.top,br.width,br.height,Math.min(br.height/2,21)),T=o(0)[4],beat=d=>beatAt((d-n*.045)/95)*9;
+const pt=(s,d)=>{const q=o(d),b=beat(d),fx=s*W,fy=full(fx);return[fx+(q[0]+q[2]*b-fx)*e,fy+(q[1]+q[3]*b-fy)*e]};
+const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(143,216,255,${e})`);g.addColorStop(.12,'#8fd8ff');g.addColorStop(.5,'#f2fbff');g.addColorStop(.88,'#8fd8ff');g.addColorStop(1,`rgba(143,216,255,${e})`);X.strokeStyle=g;X.lineWidth=2;X.lineJoin='round';X.shadowColor='#38b4ff';X.shadowBlur=12;X.beginPath();
+for(let i=0;i<=N;i++){const s=i/N;X.lineTo(...pt(s,s*T/2))}
+if(e>.01)for(let i=1;i<=N*e;i++){const d=T/2+i/N*T/2,q=o(d),b=beat(d);X.lineTo(q[0]+q[2]*b,q[1]+q[3]*b)}
+X.stroke()})}
 onResize(()=>{if($('rst').clientWidth){stars('rst',innerHeight);hill('rhl',2.1,14)}dig()}).observe(pgEl);onResize(()=>{if($('fst').clientWidth){stars('fst',innerHeight);hill('fhl',4.2,12)}}).observe($('fst'));
 // a heartbeat that keeps running along a canvas; neighbours on the same row line up. a, b: strength at the left and right end
 const heart=(c,a=.5,b=a)=>{let X,W,H;live(c,n=>{if(c.clientWidth!=W)[X,W,H]=cv(c);const x0=c.getBoundingClientRect().left;X.clearRect(0,0,W,H);X.strokeStyle='#bfe8ff';X.lineWidth=2;X.lineJoin='round';X.shadowColor='#38b4ff';X.shadowBlur=10;X.beginPath();for(let x=0;x<=W;x+=1.5)X.lineTo(x,H*.64-beatAt((x0+x-n*.06)/110)*H*(a+(b-a)*x/W));X.stroke()})};
