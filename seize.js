@@ -1,4 +1,5 @@
 // lost soul page
+$('shac').onclick=()=>navigator.clipboard?.writeText($('sha').textContent).then(()=>$('shac').textContent='Copied',()=>{});
 onResize(()=>{if($('sst2').clientWidth){stars('sst2',innerHeight);hill('shl2',5.1,14)}}).observe($('sst2'));
 proc('sproc',[['Download it','Get the installer from the button above.'],['Open the coffin','Run it. Windows asks for administrator rights, because tweaks need them.'],['Follow the light','Make an account in the app. You get your account key there.']]);
 // heartbeat behind the plans
