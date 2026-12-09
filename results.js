@@ -39,6 +39,14 @@ const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(143,216,255,${e})
 for(let i=0;i<=N;i++){const s=i/N;X.lineTo(...pt(s,s*T/2))}
 if(e>.01)for(let i=1;i<=N*e;i++){const d=T/2+i/N*T/2,q=o(d),b=beat(d);X.lineTo(q[0]+q[2]*b,q[1]+q[3]*b)}
 X.stroke()})}
+// living backgrounds: rising souls, rolling fog and falling binary on every dark blue background
+{const R=Math.random,alive=host=>{if(!host)return;const c=document.createElement('canvas');c.className='alive';c.setAttribute('aria-hidden','true');const s=host.querySelector(':scope>canvas[id$=st],:scope>canvas#stars,:scope>canvas#sst2');s?s.after(c):host.prepend(c);
+let X,W,H,last=0;const souls=Array.from({length:12},()=>({x:R(),y:R(),v:.04+R()*.06,s:1+R()*2.2,w:R()*6})),rain=Array.from({length:26},()=>({x:R(),y:R(),v:.03+R()*.05,b:R()<.5?'0':'1'})),fog=[0,1,2].map(k=>({y:.55+k*.13,v:6+k*5,o:R()}));
+live(c,n=>{if(c.clientWidth!=W||c.clientHeight!=H)[X,W,H]=cv(c);if(!W||!H)return;const dt=Math.min(50,n-(last||n))/1000;last=n;const t=n/1000;X.clearRect(0,0,W,H);
+X.font='12px "JetBrains Mono",Consolas,monospace';X.textAlign='center';for(const r of rain){r.y+=r.v*dt;if(r.y>1){r.y=0;r.x=R()}if(R()<.02)r.b=r.b=='0'?'1':'0';const px=r.x*W,py=r.y*H*.75;for(let k=0;k<6;k++){X.fillStyle=`rgba(108,200,255,${(.32-k*.05)*(1-r.y)})`;X.fillText(k?(((px+k*7+n/90|0)%2)?'1':'0'):r.b,px,py-k*14)}}
+for(const f of fog){const cx=((t*f.v+f.o*W)%(W*1.6))-W*.3,y=H*f.y,g=X.createRadialGradient(cx,y,10,cx,y,W*.45);g.addColorStop(0,'rgba(140,200,235,.11)');g.addColorStop(1,'rgba(140,200,235,0)');X.fillStyle=g;X.fillRect(0,0,W,H)}
+for(const s of souls){s.y-=s.v*dt;if(s.y<0){s.y=1;s.x=R()}const px=s.x*W+Math.sin(t*1.4+s.w)*10,py=H*(.15+.8*s.y),a=Math.min(1,s.y*1.5)*Math.min(1,(1-s.y)*6),r=s.s*5,g=X.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(234,250,255,${a})`);g.addColorStop(.35,`rgba(127,212,255,${a*.6})`);g.addColorStop(1,'rgba(47,168,255,0)');X.fillStyle=g;X.beginPath();X.arc(px,py,r,0,7);X.fill()}})};
+['.hero','[data-page=results] .rh','[data-page=faq] .rh','[data-page=about] .rh','[data-page=soul] .rh','.sr','.rend','.big'].forEach(q=>alive(document.querySelector(q)))}
 onResize(()=>{if($('rst').clientWidth){stars('rst',innerHeight);hill('rhl',2.1,14)}dig()}).observe(pgEl);onResize(()=>{if($('fst').clientWidth){stars('fst',innerHeight);hill('fhl',4.2,12)}}).observe($('fst'));
 // a heartbeat that keeps running along a canvas; neighbours on the same row line up. a, b: strength at the left and right end
 const heart=(c,a=.5,b=a)=>{let X,W,H;live(c,n=>{if(c.clientWidth!=W)[X,W,H]=cv(c);const x0=c.getBoundingClientRect().left;X.clearRect(0,0,W,H);X.strokeStyle='#bfe8ff';X.lineWidth=2;X.lineJoin='round';X.shadowColor='#38b4ff';X.shadowBlur=10;X.beginPath();for(let x=0;x<=W;x+=1.5)X.lineTo(x,H*.64-beatAt((x0+x-n*.06)/110)*H*(a+(b-a)*x/W));X.stroke()})};
