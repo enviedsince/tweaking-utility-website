@@ -1,0 +1,4 @@
+onResize(()=>{if($('sst').clientWidth){stars('sst',innerHeight);hill('shl',1.2,16)}}).observe($('sst'));
+$('eye').onclick=()=>{const s=$('pw').type=='password';$('pw').type=s?'text':'password';$('eye').setAttribute('aria-pressed',s)};
+document.querySelector('[data-soon]').onclick=()=>$('snt').textContent='Preview: password reset turns on at launch.';
+$('swp').onclick=()=>{const n=$('sgo').textContent=='Sign in';$('sh1').innerHTML=n?'Join the <em>undead</em>':'Back from the <em>dead</em>';$('sp1').textContent=n?'Create an account to get your download.':'Sign in to pick up where you left off.';$('sgo').textContent=n?'Create account':'Sign in';$('sq').textContent=n?'Already have an account?':'New to Seputility?';$('swp').textContent=n?'Sign in':'Create an account';document.querySelector('[data-soon]').hidden=n};
