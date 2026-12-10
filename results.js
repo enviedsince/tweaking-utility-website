@@ -49,7 +49,7 @@ document.fonts.ready.then(()=>GL.forEach((c,i)=>{const x=c.getContext('2d');x.cl
 const alive=host=>{if(!host)return;const box=document.createElement('div'),c=document.createElement('canvas');box.className='alive';box.setAttribute('aria-hidden','true');
 box.append(c);const s=host.querySelector(':scope>canvas[id$=st],:scope>canvas#stars,:scope>canvas#sst2');s?s.after(box):host.prepend(box);
 let X,W,H,last=0;const souls=Array.from({length:12},()=>({x:R(),y:R(),v:.04+R()*.06,s:1+R()*2.2,w:R()*6})),rain=Array.from({length:26},()=>({x:R(),y:R(),v:.03+R()*.05,b:R()<.5?0:1})),fog=[0,1,2].map(k=>({y:.55+k*.13,v:6+k*5,o:R()}));
-live(c,n=>{if(c.clientWidth!=W||c.clientHeight!=H)[X,W,H]=cv(c,1);if(!W||!H)return;const dt=Math.min(50,n-(last||n))/1000;last=n;const t=n/1000;X.clearRect(0,0,W,H);
+let odd=0;live(c,n=>{if(odd^=1)return;if(c.clientWidth!=W||c.clientHeight!=H)[X,W,H]=cv(c,1);if(!W||!H)return;const dt=Math.min(80,n-(last||n))/1000;last=n;const t=n/1000;X.clearRect(0,0,W,H);
 for(const r of rain){r.y+=r.v*dt;if(r.y>1){r.y=0;r.x=R()}if(R()<.02)r.b^=1;const px=r.x*W,py=r.y*H*.75;for(let k=0;k<6;k++){const a=(.32-k*.05)*(1-r.y);if(a<=0)continue;X.globalAlpha=a;X.drawImage(GL[k?((px+k*7+n/90|0)%2):r.b],px-6,py-k*14-12,12,16)}}
 for(const f of fog){const cx=((t*f.v+f.o*W)%(W*1.6))-W*.3,y=H*f.y,r=W*.45,g=X.createRadialGradient(cx,y,10,cx,y,r);g.addColorStop(0,'rgba(140,200,235,.11)');g.addColorStop(1,'rgba(140,200,235,0)');X.fillStyle=g;X.fillRect(cx-r,y-r,r*2,r*2)}
 for(const s of souls){s.y-=s.v*dt;if(s.y<0){s.y=1;s.x=R()}const px=s.x*W+Math.sin(t*1.4+s.w)*10,py=H*(.15+.8*s.y),a=Math.min(1,s.y*1.5)*Math.min(1,(1-s.y)*6),r=s.s*5;if(a<=0)continue;X.globalAlpha=a;X.drawImage(SO,px-r,py-r,r*2,r*2)}X.globalAlpha=1})};
