@@ -5,7 +5,7 @@ Live at https://enviedsince.github.io/tweaking-utility-website/. Every push to `
 ## How it works
 - `src.html` is the main file. It pulls in the other parts with `@@file:name@@`.
 - `python build.py` joins everything into `dist/index.html`. Never edit or commit `dist`.
-- `results.*` Results page, `about.*` About, `faq.*` FAQ, `seize.*` prices and the SEPUTILITY heartbeat logo, `soul.html` free download, `signin.*` login (hidden for now), `legal.*` Terms, Privacy and footer styles, `demo.*` the fake app on Tour, `end.css` the bottom "Here lies your lag" section.
+- `results.*` Results page, `about.*` About, `faq.*` FAQ, `seize.*` prices and the SEPUTILITY heartbeat logo, `soul.html` free download, `signin.*` login (hidden for now), `legal.*` Terms, Privacy and footer styles, `demo.*` the fake app on Tour, `end.css` the bottom "Here lies your lag" section, `stone.css` the gravestone look (owner's stone picture `tomb.webp`, 9-sliced).
 - `results.js` also holds shared helpers: `beatAt` (heartbeat shape), `heart` (heartbeat line), `proc` (numbered steps), `binary` (icons made of 0 and 1), `live` (animate only while on screen). It includes `about.js` and `seize.js`.
 - Icons: add the lucide SVG to `vendor/icons`, then use `%%name%%` in HTML, or add the name to the list in `build.py` to use `I['name']` in scripts.
 
@@ -21,4 +21,5 @@ Live at https://enviedsince.github.io/tweaking-utility-website/. Every push to `
 - Keep replies short and in plain words.
 
 ## After each change
-Check the page in a browser at desktop and phone width, commit, push to `main`, wait for the workflow to finish, then give the owner the live link.
+Check the page in a browser at desktop and phone width, commit, push to `main`, wait for the workflow to finish, then give the owner the live link. Also republish both preview artifacts: the desktop preview (slug c4a94c26-4181-4f84-8e37-e595b8441ee5, the built page) and the phone-frame mobile preview.
+- Keep it smooth: no canvas `shadowBlur` (use `gs()`), canvases go through `cv()` (pixel cap) and `live()` (only draw on screen).

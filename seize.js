@@ -3,7 +3,7 @@ $('shac').onclick=()=>navigator.clipboard?.writeText($('sha').textContent).then(
 onResize(()=>{if($('sst2').clientWidth){stars('sst2',innerHeight);hill('shl2',5.1,14)}}).observe($('sst2'));
 proc('sproc',[['Download it','Get the installer from the button above.'],['Open the coffin','Run it. Windows asks for administrator rights, because tweaks need them.'],['Follow the light','Make an account in the app. You get your account key there.']]);
 // heartbeat behind the plans
-{const c=$('sln');let X,W,H;onResize(()=>{if(c.clientWidth)[X,W,H]=cv(c)}).observe(c);live(c,n=>{if(!X)return;X.clearRect(0,0,W,H);const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,'#8fd8ff00');g.addColorStop(.15,'#d6f1ff');g.addColorStop(.85,'#d6f1ff');g.addColorStop(1,'#8fd8ff00');X.strokeStyle=g;X.lineWidth=2.5;X.lineJoin='round';X.shadowColor='#38b4ff';X.shadowBlur=16;X.beginPath();for(let x=0;x<=W;x+=2)X.lineTo(x,H*.56-beatAt((x-n*.09)/130)*H*.46);X.stroke()})}
+{const c=$('sln');let X,W,H;onResize(()=>{if(c.clientWidth)[X,W,H]=cv(c)}).observe(c);live(c,n=>{if(!X)return;X.clearRect(0,0,W,H);const g=X.createLinearGradient(0,0,W,0);g.addColorStop(0,'#8fd8ff00');g.addColorStop(.15,'#d6f1ff');g.addColorStop(.85,'#d6f1ff');g.addColorStop(1,'#8fd8ff00');X.strokeStyle=g;X.lineWidth=2.5;X.lineJoin='round';X.beginPath();for(let x=0;x<=W;x+=2)X.lineTo(x,H*.56-beatAt((x-n*.09)/130)*H*.46);gs(X,16,'#38b4ff')})}
 // bottom artwork: the wireframe mountain grows SEPUTILITY out of itself. A heartbeat ring runs through the grid every few seconds
 {const el=document.querySelector('.big'),c=document.createElement('canvas');c.className='terra';c.setAttribute('aria-hidden','true');el.prepend(c);
 const MW=640,MH=120,mk=document.createElement('canvas');mk.width=MW;mk.height=MH;const mx=mk.getContext('2d');let md=null;
@@ -16,8 +16,8 @@ live(c,n=>{if(c.clientWidth!=W||c.clientHeight!=H)[X,W,H]=cv(c);if(!W||!H)return
 X.clearRect(0,0,W,H);X.lineJoin='round';
 // world: u across, v from back (0) to front (1); letters sit in the middle band of depth
 const P=(u,v)=>{const per=.42+.58*v,hl=hgt(.5+(u-.5)/(mob?1:.8),(v-.12)/.72)*grow,hill=(Math.sin(u*7.3+1.1)*.5+Math.sin(u*13.1+v*5)*.25+.75)*.045*(1-v*.6),wave=Math.sin(u*11+t*1.1+v*6)*.006,h=hl*(mob?.16:.13)+hill+wave,sx=W/2+(u-.5)*W*1.35*per,sy=H*.18+v*H*.74-h*H*per;return[sx,sy,hl]};
-for(let j=0;j<=NZ;j++){const v=j/NZ,ring=Math.exp(-Math.pow((v-ph*1.3+.15)*9,2)),pts=[];for(let i=0;i<=NX;i++)pts.push(P(i/NX,v));
+const G=[];for(let j=0;j<=NZ;j++){const v=j/NZ,ring=Math.exp(-Math.pow((v-ph*1.3+.15)*9,2)),pts=[];for(let i=0;i<=NX;i++)pts.push(P(i/NX,v));G.push(pts);
 X.beginPath();pts.forEach(p=>X.lineTo(p[0],p[1]));X.strokeStyle=`rgba(${90+90*v+120*ring},${170+60*v+40*ring},255,${.1+.5*v+.5*ring})`;X.lineWidth=.8+.7*v;X.stroke();
 // letter tops glow brighter
-X.beginPath();let on=0;for(const p of pts){if(p[2]>.5){on?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]);on=1}else on=0}X.strokeStyle=`rgba(225,247,255,${(.35+.55*v)*grow+.4*ring})`;X.lineWidth=1.2+v;X.shadowColor='#6cc8ff';X.shadowBlur=mob?0:8;X.stroke();X.shadowBlur=0}
-X.strokeStyle='rgba(108,200,255,.1)';X.lineWidth=1;X.beginPath();for(let i=0;i<=NX;i+=mob?3:4){for(let j=0;j<=NZ;j++){const p=P(i/NX,j/NZ);j?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}}X.stroke()})}
+X.beginPath();let on=0;for(const p of pts){if(p[2]>.5){on?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]);on=1}else on=0}X.strokeStyle=`rgba(225,247,255,${(.35+.55*v)*grow+.4*ring})`;X.lineWidth=1.2+v;gs(X,mob?3:7,'#6cc8ff')}
+X.strokeStyle='rgba(108,200,255,.1)';X.lineWidth=1;X.beginPath();for(let i=0;i<=NX;i+=mob?3:4)G.forEach((r,j)=>j?X.lineTo(r[i][0],r[i][1]):X.moveTo(r[i][0],r[i][1]));X.stroke()})}
