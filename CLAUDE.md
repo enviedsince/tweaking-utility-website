@@ -21,5 +21,5 @@ Live at https://enviedsince.github.io/tweaking-utility-website/. Every push to `
 - Keep replies short and in plain words.
 
 ## After each change
-Check the page in a browser at desktop and phone width, commit, push to `main`, wait for the workflow to finish, then give the owner the live link. Also republish both preview artifacts: the desktop preview (slug c4a94c26-4181-4f84-8e37-e595b8441ee5, the built page) and the phone-frame mobile preview.
+Check the page in a browser at desktop and phone width, commit, push to `main`, wait for the workflow to finish, then give the owner the live link. Also republish both preview artifacts: the desktop preview (slug c4a94c26-4181-4f84-8e37-e595b8441ee5, the built page) and the phone-frame mobile preview (slug c1a78848-3fe6-454e-adfb-9ac4ed7ea7e5, the built page base64 inside site2/mob/index.html).
 - Keep it smooth: no canvas `shadowBlur` (use `gs()`), canvases go through `cv()` (pixel cap) and `live()` (only draw on screen).
