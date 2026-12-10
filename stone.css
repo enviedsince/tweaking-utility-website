@@ -3,7 +3,12 @@
 .tomb{-webkit-mask-box-image-source:url(@@tomb.webp@@);-webkit-mask-box-image-slice:34% 9% 4% 9% fill;-webkit-mask-box-image-width:var(--ta) var(--ts) calc(var(--tw,240px)*.05) var(--ts)}
 .stones>div:hover,.tomb[aria-pressed=true]{box-shadow:none;filter:drop-shadow(0 0 26px #38b4ff99)}
 .cry>div,.cry.hot>div{border:0;background:none}
-.crypt{isolation:isolate}.cry.hot::before{content:"";position:absolute;inset:-120px -190px;z-index:-1;background:radial-gradient(ellipse 48% 25% at 50% 30%,#7fd6ff,#38b4ffb3 40%,#1a7fc04d 72%,transparent),radial-gradient(ellipse 46% 48% at 50% 62%,#2b9be059,transparent);pointer-events:none;animation:hg 3.8s ease-in-out infinite alternate}@keyframes hg{to{opacity:.6}}
+.crypt{isolation:isolate}.crypt::before{grid-column:2;grid-row:1;content:"";position:absolute;inset:-120px -190px;z-index:-1;background:radial-gradient(ellipse 48% 25% at 50% 30%,#7fd6ff,#38b4ffb3 40%,#1a7fc04d 72%,transparent),radial-gradient(ellipse 46% 48% at 50% 62%,#2b9be059,transparent);pointer-events:none;animation:hg 3.8s ease-in-out infinite alternate}@keyframes hg{to{opacity:.6}}@media(max-width:800px){.crypt::before{grid-column:1}}
+/* light running round the stone's edge, like the Seize buttons: a spinning cone seen through a ring cut from the stone picture */
+.edge{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-box-image-source:url(@@tombedge.webp@@);-webkit-mask-box-image-slice:34% 9% 4% 9% fill;-webkit-mask-box-image-width:var(--ta) var(--ts) calc(var(--tw,240px)*.05) var(--ts);-webkit-mask-box-image-repeat:stretch round}
+.edge b{position:absolute;left:50%;top:50%;width:max(300%,1800px);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(transparent 0 18%,#2fa8ff 38%,#effbff 47%,transparent 50%);animation:edg 3.2s linear infinite}@keyframes edg{to{rotate:1turn}}
+@supports not (-webkit-mask-box-image-source:none){.edge{display:none}}
 .stones b,.cry h3,.cry.hot h3{color:#c4f7ff;text-shadow:0 0 6px #7fe4ff,0 0 20px #2fb4e8,0 0 44px #1a7fc0}
 .tomb b{color:#d4f8ff;text-shadow:0 0 6px #6cd8ff,0 0 18px #2b9be0}.tomb svg{filter:drop-shadow(0 0 6px #6cd8ff)}.tomb[aria-pressed=true] b{color:#03202f;text-shadow:none}
 .stones span,.tomb small{color:#c2d6e2;text-shadow:0 1px 3px #000}
+.ic svg,.sec svg{filter:drop-shadow(0 0 4px #38b4ff) drop-shadow(0 0 12px #1a7fc099)}#vy .ic,#vn .ic{box-shadow:0 0 18px #2b9be033,inset 0 0 10px #2b9be026}
