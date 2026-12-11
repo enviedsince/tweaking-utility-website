@@ -4,7 +4,10 @@ Live at https://enviedsince.github.io/tweaking-utility-website/. Every push to `
 
 ## How it works
 - `src.html` is the main file. It pulls in the other parts with `@@file:name@@`.
-- `python build.py` joins everything into `dist/index.html`. Never edit or commit `dist`.
+- `python build.py` builds `dist/`: one page per address (`/about/`, `/faq/`...), pictures in `dist/i/`, `404.html`, `sitemap.xml`, `robots.txt`. Never edit or commit `dist`. `SITE` and `BASE` at the top of build.py hold the address; change them when the custom domain is connected.
+- `python build.py preview` makes one self-contained `preview.html` for the Claude previews (links fall back to #about style there).
+- Test against a local server at `/tweaking-utility-website/`, not the file directly, because links are real addresses.
+- Price page: the "50 of 50 spots left" line in `seize.html` is changed by hand after each sale.
 - `results.*` Results page, `about.*` About, `faq.*` FAQ, `seize.*` prices and the SEPUTILITY heartbeat logo, `soul.html` free download, `signin.*` login (hidden for now), `legal.*` Terms, Privacy and footer styles, `demo.*` the fake app on Tour, `end.css` the bottom "Here lies your lag" section, `stone.css` the gravestone look (owner's stone picture `tomb.webp`, 9-sliced).
 - `results.js` also holds shared helpers: `beatAt` (heartbeat shape), `heart` (heartbeat line), `proc` (numbered steps), `binary` (icons made of 0 and 1), `live` (animate only while on screen). It includes `about.js` and `seize.js`.
 - Icons: add the lucide SVG to `vendor/icons`, then use `%%name%%` in HTML, or add the name to the list in `build.py` to use `I['name']` in scripts.
@@ -21,5 +24,5 @@ Live at https://enviedsince.github.io/tweaking-utility-website/. Every push to `
 - Keep replies short and in plain words.
 
 ## After each change
-Check the page in a browser at desktop and phone width, commit, push to `main`, wait for the workflow to finish, then give the owner the live link. Also republish both preview artifacts: the desktop preview (slug c4a94c26-4181-4f84-8e37-e595b8441ee5, the built page) and the phone-frame mobile preview (slug c1a78848-3fe6-454e-adfb-9ac4ed7ea7e5, the built page base64 inside site2/mob/index.html).
+Check the page in a browser at desktop and phone width, commit, push to `main`, wait for the workflow to finish, then give the owner the live link. Also republish both preview artifacts: the desktop preview (slug c4a94c26-4181-4f84-8e37-e595b8441ee5, `preview.html`) and the phone-frame mobile preview (slug c1a78848-3fe6-454e-adfb-9ac4ed7ea7e5, `preview.html` base64 inside a phone frame page).
 - Keep it smooth: no canvas `shadowBlur` (use `gs()`), canvases go through `cv()` (pixel cap) and `live()` (only draw on screen).

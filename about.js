@@ -5,7 +5,7 @@ onResize(()=>{if($('ast').clientWidth){stars('ast',innerHeight);hill('ahl',.4,14
 {const s=$('reel'),v=$('rvid'),fade=()=>{const r=s.getBoundingClientRect();if(!r.height){if(!v.paused)v.pause();return}const d=Math.abs(r.top+r.height/2-innerHeight/2)/(innerHeight/2+r.height/2),o=Math.max(0,Math.min(1,(1-d)*2.2));s.style.setProperty('--o',o.toFixed(3));if(o>.15&&v.paused&&!held)go();else if(o<=.15&&!v.paused)v.pause()};
 // sound is always on. Browsers block sound until the visitor clicks or presses a key once, so until then it plays muted and turns the sound on at the first click
 // leaving the About page stops the video and rewinds it
-addEventListener('hashchange',()=>{if(location.hash!='#about'){v.pause();v.currentTime=0;held=0;s.classList.remove('held')}});
+addEventListener('route',e=>{if(e.detail!='about'){v.pause();v.currentTime=0;held=0;s.classList.remove('held')}});
 // click the video to pause it; it stays paused until clicked again
 let held=0;v.onclick=()=>{held=!v.paused;held?v.pause():go();s.classList.toggle('held',held)};
 const go=()=>v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})}),wake=()=>{if(!v.muted)return;v.muted=false;if(!v.paused)v.play().catch(()=>{v.muted=true})};['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,wake,{passive:true}));addEventListener('scroll',fade,{passive:true});onResize(fade).observe(s)}

@@ -12,3 +12,15 @@
 .tomb b{color:#d4f8ff;text-shadow:0 0 6px #6cd8ff,0 0 18px #2b9be0}.tomb svg{filter:drop-shadow(0 0 6px #6cd8ff)}.tomb[aria-pressed=true] b{color:#03202f;text-shadow:none}
 .stones span,.tomb small{color:#c2d6e2;text-shadow:0 1px 3px #000}
 .ic svg,.sec svg{filter:drop-shadow(0 0 4px #38b4ff) drop-shadow(0 0 12px #1a7fc099)}#vy .ic,#vn .ic{box-shadow:0 0 18px #2b9be033,inset 0 0 10px #2b9be026}
+.why .left{display:inline-block;margin:8px 0 2px;padding:3px 12px;border:1px solid #38b4ff66;border-radius:8px;color:#bfeaff;font-size:.86em;background:#0b2233aa;box-shadow:0 0 14px #2b9be033}
+/* browsers without stone-shaped clipping (Firefox) keep the round top on the FAQ stones */
+@supports not (-webkit-mask-box-image-source:none){.tomb{border-radius:99px 99px 6px 6px}}
+.hw{margin:56px 0 0;text-align:center;font-size:1.3rem}#pproc{margin-top:10px}.safe{margin-top:34px}
+/* phones: everything tappable is at least 44px tall */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.fo a{display:inline-flex;align-items:center;min-height:44px}#lgo{min-width:44px;justify-content:center}.spec a{display:inline-block;padding:12px 0}}
+/* pages cross-fade in; focus rings glow ice blue; one hover timing everywhere */
+[data-page]:not([hidden]){animation:pin .45s cubic-bezier(.2,.7,.2,1) both}@keyframes pin{from{opacity:0}}
+:focus-visible{outline:2px solid #7fd4ff;outline-offset:3px;box-shadow:0 0 0 6px #38b4ff2e,0 0 18px #38b4ff66}
+.b,.cry,.stones>div,.tomb,.it,.shot,.sec,.foot,.fo a{transition-duration:.35s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none;box-shadow:none}
