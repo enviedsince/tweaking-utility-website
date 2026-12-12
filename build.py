@@ -1,6 +1,6 @@
 import re,base64,os,shutil,json
 # Where the site lives. When the custom domain is connected, set SITE to it and BASE to '/'.
-SITE,BASE='https://enviedsince.github.io','/tweaking-utility-website/'
+SITE,BASE='https://sepulchretweaks.pro','/'
 EXE='Seputility-Setup-4.5.0.exe'
 os.makedirs('dist/i',exist_ok=True)
 t=open('src.html',encoding='utf-8').read();t=re.sub(r'@@file:([\w.]+)@@',lambda x:open(x[1],encoding='utf-8').read(),t);t=re.sub(r'@@file:([\w.]+)@@',lambda x:open(x[1],encoding='utf-8').read(),t)
@@ -58,5 +58,6 @@ open('dist/404.html','w',encoding='utf-8').write(page('home',True))
 open('dist/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE+BASE}sitemap.xml\n')
 open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE+BASE}{"" if p=="home" else p+"/"}</loc></url>' for p in PAGES)+'</urlset>\n')
 for f in ('reveal.mp4',EXE):shutil.copy(f,'dist/')
+shutil.copy('favicon.ico','dist/');open('dist/CNAME','w').write(SITE.split('//')[1]+'\n')
 assert '@@' not in t and t.count('<title>Seputility</title>')==1
 print(len(t)//1024,'KB page,',sum(os.path.getsize('dist/i/'+f) for f in os.listdir('dist/i'))//1024,'KB pictures')

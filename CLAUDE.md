@@ -1,12 +1,12 @@
 # Seputility website
 
-Live at https://enviedsince.github.io/tweaking-utility-website/. Every push to `main` builds and publishes it (`.github/workflows/site.yml`).
+Live at https://sepulchretweaks.pro/ (custom domain; the old github.io address forwards there). Every push to `main` builds and publishes it (`.github/workflows/site.yml`).
 
 ## How it works
 - `src.html` is the main file. It pulls in the other parts with `@@file:name@@`.
 - `python build.py` builds `dist/`: one page per address (`/about/`, `/faq/`...), pictures in `dist/i/`, `404.html`, `sitemap.xml`, `robots.txt`. Never edit or commit `dist`. `SITE` and `BASE` at the top of build.py hold the address; change them when the custom domain is connected.
 - `python build.py preview` makes one self-contained `preview.html` for the Claude previews (links fall back to #about style there).
-- Test against a local server at `/tweaking-utility-website/`, not the file directly, because links are real addresses.
+- Test against a local server at `/`, not the file directly, because links are real addresses.
 - Price page: the "50 of 50 spots left" line in `seize.html` is changed by hand after each sale.
 - `results.*` Results page, `about.*` About, `faq.*` FAQ, `seize.*` prices and the SEPUTILITY heartbeat logo, `soul.html` free download, `signin.*` login (hidden for now), `legal.*` Terms, Privacy and footer styles, `demo.*` the fake app on Tour, `end.css` the bottom "Here lies your lag" section, `stone.css` the gravestone look (owner's stone picture `tomb.webp`, 9-sliced).
 - `results.js` also holds shared helpers: `beatAt` (heartbeat shape), `heart` (heartbeat line), `proc` (numbered steps), `binary` (icons made of 0 and 1), `live` (animate only while on screen). It includes `about.js` and `seize.js`.
