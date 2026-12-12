@@ -27,3 +27,4 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none;box-shadow:none}
 /* price stones are tall: a taller stone picture (mirrored middle) so the texture is not stretched or tiled with seams */
 .cry,.cry.hot{border-image-source:url(@@tombtall.webp@@);border-image-slice:17.8% 9% 2.1% 9% fill;border-image-repeat:stretch}
 .cry .edge{-webkit-mask-box-image-source:url(@@tombedgetall.webp@@);-webkit-mask-box-image-slice:17.8% 9% 2.1% 9% fill;-webkit-mask-box-image-repeat:stretch}
+.crypt{position:relative;z-index:1}
