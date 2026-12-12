@@ -24,3 +24,6 @@
 :focus-visible{outline:2px solid #7fd4ff;outline-offset:3px;box-shadow:0 0 0 6px #38b4ff2e,0 0 18px #38b4ff66}
 .b,.cry,.stones>div,.tomb,.it,.shot,.sec,.foot,.fo a{transition-duration:.35s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none;box-shadow:none}
+/* price stones are tall: a taller stone picture (mirrored middle) so the texture is not stretched or tiled with seams */
+.cry,.cry.hot{border-image-source:url(@@tombtall.webp@@);border-image-slice:17.8% 9% 2.1% 9% fill;border-image-repeat:stretch}
+.cry .edge{-webkit-mask-box-image-source:url(@@tombedgetall.webp@@);-webkit-mask-box-image-slice:17.8% 9% 2.1% 9% fill;-webkit-mask-box-image-repeat:stretch}
